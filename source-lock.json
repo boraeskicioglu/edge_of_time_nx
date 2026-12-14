@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "repositories": [
+    {
+      "name": "EdgeOfTimeRecomp",
+      "path": "sources/EdgeOfTimeRecomp",
+      "url": "https://github.com/goliathret/EdgeOfTimeRecomp.git",
+      "commit": "aaf190a44a9626f5f845dc514eed307d307c3dfa"
+    },
+    {
+      "name": "sa2-nx",
+      "path": "sources/sa2-nx",
+      "url": "https://github.com/ChanseyIsTheBest/sa2-nx.git",
+      "commit": "fdd6f1488ba2c709ca85d49244331e475f1b686c"
+    },
+    {
+      "name": "nfsmw-nx",
+      "path": "sources/nfsmw-nx",
+      "url": "https://github.com/StevensND/nfsmw-nx.git",
+      "commit": "4e3ffc24fe80285189f2cea601606c529d5f1b97"
+    },
+    {
+      "name": "volk-switch",
+      "path": "sources/volk-switch",
+      "url": "https://github.com/zeux/volk.git",
+      "commit": "0dc3ce00bf98b9f0b6fe708ca0f7eb74e2830173"
+    },
+    {
+      "name": "mesa-switch",
+      "path": "sources/mesa-switch",
+      "url": "https://github.com/danfromtico/mesa-switch.git",
+      "commit": "1a8c1a66d6fd8d65f10107c4627ffc3606ba5631"
+    },
+    {
+      "name": "rexglue-sdk",
+      "path": "sources/rexglue-sdk",
+      "url": "https://github.com/rexglue/rexglue-sdk.git",
+      "commit": "c94f5ebdcb3c9d1a460ca48e04f9758448f8d518"
+    }
+  ],
+  "submodules": {
+    "plume": "de0f70f75087242ce92516dd587ecadff25385db",
+    "xenos_recomp": "a031503b44158f55b4b9189d8a0b887f7e2f70a2",
+    "pkzlib": "8e4f390747ffbacc844a961ab9c1f2837eeb7a96"
+  },
+  "host_sdk": {
+    "url": "https://github.com/rexglue/rexglue-sdk/releases/download/v0.10.0/rexglue-sdk-0.10.0-win-amd64.zip",
+    "sha256": "ad4485da853fbe932e9f5dbb643f9b5fe85dc73775ebbad4df6879fe6df0c11b"
+  },
+  "mesa": {
+    "reference_patch": "sources/nfsmw-nx/mesa/mesa-switch-nfsmw.patch",
+    "reference_patch_sha256": "6fd778aad28bee238a74737db021430b7c72559da5a6525b547f697d4d2024a2",
+    "docker_image": "sha256:948f9beaa1a04a28b5eab97af290e53759f188a06e5e5c4eec74f7c97bcf784a",
+    "host_gcc": "12.2.0",
+    "devkitA64": "15.2.0",
+    "rust": "1.100.0-nightly (574ff7d98 2026-09-14)",
+    "meson": "1.12.0"
+  },
+  "native_tool_dependencies": [
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/PKZLib/contrib/zlib",
+      "commit": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca"
+    },
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/dxc-bin",
+      "commit": "737ac9f51c3d06f0cd1ee7e14dc065bafd52310d"
+    },
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/fmt",
+      "commit": "873670ba3f9e7bc77ec2c1c94b04f1f8bef77e9f"
+    },
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/smol-v",
+      "commit": "9dd54c379ac29fa148cb1b829bb939ba7381d8f4"
+    },
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/xxHash",
+      "commit": "2bf8313b934633b2a5b7e8fd239645b85e10c852"
+    },
+    {
+      "path": "sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/zstd",
+      "commit": "f7a8bb1263448e5028aceeba606a08fe3809550f"
+    }
+  ]
+}

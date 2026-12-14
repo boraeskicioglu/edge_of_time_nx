@@ -1,0 +1,15 @@
+out/
+assets/
+sources/
+__pycache__/
+*.pyc
+*.nro
+*.elf
+*.nacp
+*.map
+*.eotd
+*.bdkz
+*.bdkc
+*.xex
+*.log
+*.zip

@@ -1,0 +1,41 @@
+diff --git a/volk.c b/volk.c
+index 44fcfa4..8804213 100644
+--- a/volk.c
++++ b/volk.c
+@@ -13,7 +13,7 @@
+ 	#else
+ 		typedef int (__stdcall* FARPROC)(void);
+ 	#endif
+-#else
++#elif !defined(__SWITCH__)
+ #	include <dlfcn.h>
+ #endif
+ 
+@@ -83,6 +83,10 @@ static PFN_vkVoidFunction nullProcAddrStub(void* context, const char* name)
+ 
+ VkResult volkInitialize(void)
+ {
++#if defined(__SWITCH__)
++	// Horizon uses volkInitializeCustom with the statically linked NVK driver.
++	return VK_ERROR_INITIALIZATION_FAILED;
++#else
+ #if defined(_WIN32)
+ 	HMODULE module = LoadLibraryA("vulkan-1.dll");
+ 	if (!module)
+@@ -138,6 +142,7 @@ VkResult volkInitialize(void)
+ 	volkGenLoadLoader(NULL, vkGetInstanceProcAddrStub);
+ 
+ 	return VK_SUCCESS;
++#endif // __SWITCH__
+ }
+ 
+ void volkInitializeCustom(PFN_vkGetInstanceProcAddr handler)
+@@ -154,7 +159,7 @@ void volkFinalize(void)
+ 	{
+ #if defined(_WIN32)
+ 		FreeLibrary((HMODULE)loadedModule);
+-#else
++#elif !defined(__SWITCH__)
+ 		dlclose(loadedModule);
+ #endif
+ 	}

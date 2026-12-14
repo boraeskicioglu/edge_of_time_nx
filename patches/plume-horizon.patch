@@ -1,0 +1,167 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1cbc506..6fa1f1b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,6 +21,7 @@ cmake_dependent_option(PLUME_SDL_VULKAN_ENABLED "Enable SDL Vulkan integration"
+ cmake_dependent_option(PLUME_D3D12_AGILITY_SDK_ENABLED "Enable D3D12 Agility SDK" OFF WIN32 OFF)
+ cmake_dependent_option(PLUME_APPLE_RETINA_ENABLED "Enable Apple Retina display support" ON APPLE ON)
+ option(PLUME_BUILD_EXAMPLES "Build example applications" OFF)
++option(PLUME_SWITCH_ENABLED "Nintendo Switch NWindow and static NVK" OFF)
+ 
+ # Windows-specific definitions
+ if(WIN32)
+@@ -77,6 +78,19 @@ endif()
+ 
+ # Create target
+ add_library(plume STATIC ${PLUME_SOURCES})
++if(PLUME_SWITCH_ENABLED)
++    if(NOT EXISTS "${PLUME_SWITCH_VOLK_DIR}/volk.h")
++        message(FATAL_ERROR "PLUME_SWITCH_VOLK_DIR must contain namespaced Volk")
++    endif()
++    target_sources(plume PRIVATE plume_switch_loader.cpp)
++    target_include_directories(plume BEFORE PUBLIC "${PLUME_SWITCH_VOLK_DIR}")
++    # Volk's C++ namespace prevents its variables shadowing Mesa's exported functions.
++    target_compile_definitions(plume PUBLIC PLUME_SWITCH_ENABLED VOLK_NAMESPACE VK_USE_PLATFORM_VI_NN)
++    target_link_libraries(plume PUBLIC nx)
++    if(PLUME_SWITCH_NVK_LIBRARY)
++        target_link_libraries(plume PUBLIC "${PLUME_SWITCH_NVK_LIBRARY}")
++    endif()
++endif()
+ 
+ # Include directories
+ target_include_directories(plume PUBLIC
+diff --git a/plume_render_interface_types.h b/plume_render_interface_types.h
+index d4d3c51..c0af1c7 100644
+--- a/plume_render_interface_types.h
++++ b/plume_render_interface_types.h
+@@ -33,8 +33,14 @@
+ #include <SDL3/SDL_vulkan.h>
+ #endif
+ 
++#if defined(PLUME_SWITCH_ENABLED)
++struct NWindow;
++#endif
++
+ namespace plume {
+-#if defined(_WIN64)
++#if defined(PLUME_SWITCH_ENABLED)
++    typedef ::NWindow* RenderWindow;
++#elif defined(_WIN64)
+     // Native HWND handle to the target window.
+     typedef HWND RenderWindow;
+ #elif defined(__ANDROID__)
+diff --git a/plume_switch_loader.cpp b/plume_switch_loader.cpp
+new file mode 100644
+index 0000000..cf85229
+--- /dev/null
++++ b/plume_switch_loader.cpp
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: MIT
++// Keep NVK's C entry point separate from Volk's namespaced function pointers.
++#ifndef VK_USE_PLATFORM_VI_NN
++#define VK_USE_PLATFORM_VI_NN
++#endif
++#include <vulkan/vulkan.h>
++extern "C" PFN_vkGetInstanceProcAddr PlumeSwitchGetInstanceProcAddr() {
++    return &vkGetInstanceProcAddr;
++}
+diff --git a/plume_vulkan.cpp b/plume_vulkan.cpp
+index c0b9c11..b2ba248 100644
+--- a/plume_vulkan.cpp
++++ b/plume_vulkan.cpp
+@@ -9,6 +9,10 @@
+ #define VOLK_IMPLEMENTATION 
+ 
+ #include "plume_vulkan.h"
++#if defined(PLUME_SWITCH_ENABLED)
++#include <switch.h>
++extern "C" PFN_vkGetInstanceProcAddr PlumeSwitchGetInstanceProcAddr();
++#endif
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -52,7 +56,9 @@ namespace plume {
+ #   ifdef VULKAN_OBJECT_NAMES_ENABLED
+         VK_EXT_DEBUG_UTILS_EXTENSION_NAME,
+ #   endif
+-#   if defined(_WIN64)
++#   if defined(PLUME_SWITCH_ENABLED)
++        VK_NN_VI_SURFACE_EXTENSION_NAME,
++#   elif defined(_WIN64)
+         VK_KHR_WIN32_SURFACE_EXTENSION_NAME,
+ #   elif defined(__ANDROID__)
+         VK_KHR_ANDROID_SURFACE_EXTENSION_NAME,
+@@ -2100,7 +2106,25 @@ namespace plume {
+ 
+         VkResult res;
+ 
+-#   ifdef _WIN64
++#   if defined(PLUME_SWITCH_ENABLED)
++        if (!desc.renderWindow || !nwindowIsValid(desc.renderWindow)) {
++            fprintf(stderr, "Invalid Switch NWindow.\n");
++            return;
++        }
++        VulkanInterface *renderInterface = commandQueue->device->renderInterface;
++        VkViSurfaceCreateInfoNN surfaceCreateInfo = {};
++        surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN;
++        surfaceCreateInfo.window = desc.renderWindow;
++        if (!vkCreateViSurfaceNN) {
++            fprintf(stderr, "NVK does not expose vkCreateViSurfaceNN.\n");
++            return;
++        }
++        res = vkCreateViSurfaceNN(renderInterface->instance, &surfaceCreateInfo, nullptr, &surface);
++        if (res != VK_SUCCESS) {
++            fprintf(stderr, "vkCreateViSurfaceNN failed: 0x%X.\n", res);
++            return;
++        }
++#   elif defined(_WIN64)
+         assert(desc.renderWindow != 0);
+         VkWin32SurfaceCreateInfoKHR surfaceCreateInfo = {};
+         surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
+@@ -2475,7 +2499,13 @@ namespace plume {
+     }
+ 
+     void VulkanSwapChain::getWindowSize(uint32_t &dstWidth, uint32_t &dstHeight) const {
+-#   if defined(_WIN64)
++#   if defined(PLUME_SWITCH_ENABLED)
++        // Use the NWindow dimensions. The owner updates them on dock/undock,
++        // and the Vulkan WSI handles existing swapchain resizes.
++        dstWidth = 0;
++        dstHeight = 0;
++        nwindowGetDimensions(desc.renderWindow, &dstWidth, &dstHeight);
++#   elif defined(_WIN64)
+         RECT rect;
+         GetClientRect(desc.renderWindow, &rect);
+         dstWidth = rect.right - rect.left;
+@@ -4477,7 +4507,13 @@ namespace plume {
+     // VulkanInterface
+ 
+     VulkanInterface::VulkanInterface() {
+-        VkResult res = volkInitialize();
++        VkResult res;
++#if defined(PLUME_SWITCH_ENABLED)
++        volkInitializeCustom(PlumeSwitchGetInstanceProcAddr());
++        res = vkCreateInstance && vkEnumerateInstanceExtensionProperties ? VK_SUCCESS : VK_ERROR_INITIALIZATION_FAILED;
++#else
++        res = volkInitialize();
++#endif
+         if (res != VK_SUCCESS) {
+             fprintf(stderr, "volkInitialize failed with error code 0x%X.\n", res);
+             return;
+diff --git a/plume_vulkan.h b/plume_vulkan.h
+index 589d0f9..5e15226 100644
+--- a/plume_vulkan.h
++++ b/plume_vulkan.h
+@@ -14,7 +14,11 @@
+ #include <unordered_map>
+ #include <unordered_set>
+ 
+-#if defined(_WIN64)
++#if defined(PLUME_SWITCH_ENABLED)
++#ifndef VK_USE_PLATFORM_VI_NN
++#define VK_USE_PLATFORM_VI_NN
++#endif
++#elif defined(_WIN64)
+ #define VK_USE_PLATFORM_WIN32_KHR
+ #elif defined(__ANDROID__)
+ #define VK_USE_PLATFORM_ANDROID_KHR

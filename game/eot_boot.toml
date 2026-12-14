@@ -1,0 +1,21 @@
+# Development bootstrap; the original game's timing is preserved.
+gpu_plugin = "xenos"
+log_level = "info"
+log_to_file = true
+audio_mute = true
+
+# Switch: keep files loose; EOT data exceeds the single FAT32 pack limit.
+asset_pack = false
+asset_pack_build = false
+
+# 0.3.1 Switch presentation: keep compositor acquisition waits off the GPU channel.
+present_wait_acquisition_in_cpu = true
+vulkan_pipeline_creation_threads = 1
+# Bounded diagnostic sampler: 10 ms, stops after 30 s (following SDK warmup).
+switch_profile_stacks = true
+switch_profile_report = true
+
+
+# 0.3.2: release CPU time only when the guest GPU read pointer is unchanged.
+eot_gpu_poll_yield = true
+eot_gpu_poll_sleep_us = 200

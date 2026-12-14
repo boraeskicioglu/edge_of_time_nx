@@ -1,0 +1,42 @@
+# Experimental native EOT renderer boot; original disc 0.0.0.2.
+gpu_plugin = ""
+log_level = "info"
+log_to_file = true
+audio_mute = false
+asset_pack = false
+asset_pack_build = false
+
+# 0.4.20: 720p baseline; use profiles/540p only for the second comparison run.
+# Switch Lite baseline. Frame cap is a target, not a measured result.
+eot_resolution = "720p"
+eot_shadow_map_size = 512
+eot_upscale = "bilinear"
+eot_render_scale = 1.0
+eot_fps_limit = 30
+eot_vsync = true
+eot_msaa = 0
+eot_switch_gpu_categories = false
+eot_switch_gpu_reset_used = true
+eot_switch_zcull = true
+eot_switch_shader_ubo = true
+eot_switch_precise_barriers = true
+eot_switch_compact_heap = true
+eot_switch_fps_counter = true
+eot_switch_anisotropy_cap = 4
+eot_switch_postprocess_specialization = true
+eot_switch_pixel_specialization = false
+eot_switch_camera_scale = 1.0
+eot_switch_pipeline_libraries = false
+eot_switch_pipeline_cache = true
+eot_switch_prewarm = true
+eot_switch_prewarm_budget_ms = 6000
+eot_switch_present_recovery = true
+eot_aspect_ratio = "16:9"
+eot_diag = 1
+eot_record = false
+eot_perf_frames = 60
+eot_vram_report_seconds = 15
+
+# Passive CPU/clock/audio counters; use cpu-profile only for bounded stack sampling.
+switch_profile_stacks = false
+switch_profile_report = true

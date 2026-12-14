@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.25)
+project(eot_native_tools LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+get_filename_component(EOT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+set(PKZLIB_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(PKZLIB_BUILD_TOOLS ON CACHE BOOL "" FORCE)
+set(XENOS_RECOMP_DXIL OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${EOT_ROOT}/sources/EdgeOfTimeRecomp/thirdparty/PKZLib" pkz)
+add_subdirectory("${EOT_ROOT}/sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp" xenos)
+include("${EOT_ROOT}/cmake/native_shader_tools.cmake")
+option(EOT_DEKO_OUTPUT_DUMP "Add explicit full/position-only HLSL dumps in a separate tool build" OFF)
+if(EOT_DEKO_OUTPUT_DUMP)
+    set(_output_dump_text "${_xenos_text}")
+    string(REPLACE "bool velocityDump = false;" "bool velocityDump = false;\n    bool fullDump = false, positionDump = false;" _output_dump_text "${_output_dump_text}")
+    string(REPLACE "    if (argc >= 5 && std::string_view(argv[4]) == \"--dxil\")"
+        "    if (argc >= 5 && std::string_view(argv[4]) == \"--hlsl-full\") hlslDump = fullDump = true;\n    if (argc >= 5 && std::string_view(argv[4]) == \"--hlsl-pos\") hlslDump = positionDump = true;\n    if (argc >= 5 && std::string_view(argv[4]) == \"--dxil\")" _output_dump_text "${_output_dump_text}")
+    string(REPLACE "recompiler.interpolantVariant = ShaderRecompiler::InterpolantVariant::Velocity;"
+        "recompiler.interpolantVariant = ShaderRecompiler::InterpolantVariant::Velocity;\n                    else if (fullDump) recompiler.interpolantVariant = ShaderRecompiler::InterpolantVariant::Full;\n                    else if (positionDump) recompiler.interpolantVariant = ShaderRecompiler::InterpolantVariant::PositionOnly;" _output_dump_text "${_output_dump_text}")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/eot-output-dump")
+    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/eot-output-dump/main.cpp" "${_output_dump_text}")
+    set_source_files_properties("${_bounded_main}" DIRECTORY "${_xenos_dir}" PROPERTIES HEADER_FILE_ONLY TRUE)
+    target_sources(XenosRecomp PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/eot-output-dump/main.cpp")
+endif()
+option(EOT_SHADER_UBO_ADAPTER "Compile profiled EOT pixel shaders with uniform constants" OFF)
+if(EOT_SHADER_UBO_ADAPTER)
+    execute_process(COMMAND "${EOT_SHADER_PYTHON}" "${EOT_ROOT}/tools/prepare_shader_uniforms.py"
+        --output "${CMAKE_CURRENT_BINARY_DIR}/eot-shader-ubo" RESULT_VARIABLE _ubo_result)
+    if(NOT _ubo_result EQUAL 0)
+        message(FATAL_ERROR "Checked shader uniform adapter failed")
+    endif()
+    set_source_files_properties("${_xenos_dir}/shader_recompiler.cpp"
+        DIRECTORY "${_xenos_dir}" PROPERTIES HEADER_FILE_ONLY TRUE)
+    target_sources(XenosRecomp PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/eot-shader-ubo/shader_recompiler.cpp")
+    target_include_directories(XenosRecomp BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/eot-shader-ubo")
+endif()
+
+add_executable(eot_shader_blob_check shader_blob_check.cpp
+    "${EOT_ROOT}/sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/smol-v/source/smolv.cpp")
+target_include_directories(eot_shader_blob_check PRIVATE
+    "${EOT_ROOT}/sources/EdgeOfTimeRecomp/thirdparty/XenosRecomp/thirdparty/smol-v/source")
+
+target_link_libraries(eot_shader_blob_check PRIVATE xxHash::xxhash)

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "sa2": {
+    "url": "https://github.com/ChanseyIsTheBest/sa2-nx.git",
+    "commit": "adf3a4eee524dcca5cd7c1b42454ddb8a09124a1",
+    "path": "sources/research/sa2-deko",
+    "plume_tree": "09d8a71067042586a037e62b8bb1cf309b6ed797",
+    "uam_tree": "af643aacd20bd9cc7a48a4fa13d9454ac6fce80e"
+  },
+  "nfsmw": {
+    "url": "https://github.com/StevensND/nfsmw-nx.git",
+    "branch": "deko3d-implementation",
+    "commit": "266f943263993148e49e968208a4f784ddd8d88d",
+    "path": "sources/research/nfsmw-deko",
+    "usage": "Guide and devlog; command-buffer reservation workaround. No NFSMW game hooks."
+  },
+  "spirv_cross": {
+    "url": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+    "tag": "vulkan-sdk-1.4.328.1",
+    "commit": "7affe74d77f93a622bb5002789d5332d32e512ee",
+    "path": "sources/research/spirv-cross-deko"
+  },
+  "renut": {
+    "url": "https://github.com/ChanseyIsTheBest/renut-nx.git",
+    "commit": "f576936473d2848024f56d5212c1bd87d809a04d",
+    "path": "sources/research/renut-nx-20261102",
+    "usage": "Porting guide, measured regressions, TXQ/UBO shader path and four Plume correctness fixes. EOT frontend retained."
+  },
+  "uam_banjo_flags": 1471,
+  "glsl_optimization_passes": [],
+  "sampler_word_format": "texture_id low 20 bits, sampler_id bits 20..31",
+  "uniform_bindings": {"vertex": 0, "pixel": 1, "shared": 2},
+  "uniform_capacity_bytes": {"vertex": 8192, "pixel": 8192, "shared": 944},
+  "game_renderer_integrated": true,
+  "game_build": "0.5.0-dev3; bounded output-format and safe early-depth shaders, per-stage binding; device test pending",
+  "console_validated": false,
+  "previous_device_result": "0.5.0-dev2: stock 720p gameplay improved over NVK by user report; no noticeable freezing, zero gameplay UAM compiles; low-FPS audio starvation",
+  "previous_device_evidence": "out/reports/deko-game-device-003/inputs.json"
+}

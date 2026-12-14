@@ -1,0 +1,98 @@
+# The user's original disc produces this concrete codegen error:
+# UnresolvedCall: 0x883AF9CC from 0x883AFA1C (b 0x883AF9CC).
+# Also recorded in upstream config/reeot_gamelogic.toml as a branch fix.
+# This is a function-discovery boundary, not a gameplay patch.
+[functions]
+0x883AF9CC = {}
+# Original-disc pointer audit, 2026-10-08: vtable neighbours or code-built
+# function addresses after terminal bctr/b. No EH state-map boundaries.
+# built in code: gamelogic:0x880C2638 | before: bctr | lfs f0,60(r3)
+0x880C4488 = {}
+# vtable-like: gamelogic:0x880856C8 | before: bctr | lbz r11,357(r3)
+0x880CDB08 = {}
+# built in code: gamelogic:0x880D7C50 | before: bctr | lwz r12,0(r3)
+0x880F7288 = {}
+# built in code: gamelogic:0x880D7914 | before: bctr | lwz r12,0(r3)
+0x880F7298 = {}
+# built in code: gamelogic:0x880DE180 | before: bctr | lwz r12,0(r3)
+0x880F72A8 = {}
+# built in code: gamelogic:0x880D7C44 | before: bctr | lwz r12,0(r3)
+0x880F72B8 = {}
+# built in code: gamelogic:0x880D4474 | before: bctr | lwz r12,0(r3)
+0x880F72C8 = {}
+# built in code: gamelogic:0x880D791C | before: bctr | lwz r12,0(r3)
+0x880F72D8 = {}
+# built in code: gamelogic:0x880D446C | before: bctr | lwz r12,0(r3)
+0x880F72E8 = {}
+# built in code: gamelogic:0x880D453C, gamelogic:0x88117A14 | before: bctr | lwz r12,0(r3)
+0x880F72F8 = {}
+# built in code: gamelogic:0x880D64D0, gamelogic:0x882BC688 | before: bctr | lwz r12,0(r3)
+0x880F7308 = {}
+# built in code: gamelogic:0x880D7C48 | before: bctr | lwz r12,0(r3)
+0x880F7318 = {}
+# vtable-like: gamelogic:0x880859EC, gamelogic:0x8808B124, gamelogic:0x8808C374 (+4) | before: bctr | lbz r11,1713(r3)
+0x880F8D18 = {}
+# built in code: gamelogic:0x880F7EF0, gamelogic:0x88316E38 | before: bctr | lwz r12,0(r3)
+0x880FC240 = {}
+# vtable-like: gamelogic:0x88085B84 | before: bctr | lwz r11,0(r3)
+0x88120340 = {}
+# built in code: gamelogic:0x88185C1C | before: bctr | lwz r11,0(r3)
+0x88133C50 = {}
+# vtable-like: gamelogic:0x88086574 | before: b 0x88153B40 | addi r3,r3,-24
+0x88154A30 = {}
+# vtable-like: gamelogic:0x88086A70 | before: bctr | lis r11,0x883D0000
+0x8816E498 = {}
+# built in code: gamelogic:0x880F7FB0, gamelogic:0x88185E60 | before: bctr | lwz r12,0(r3)
+0x88189888 = {}
+# built in code: gamelogic:0x881899D4 | before: bctr | lfs f0,44(r3)
+0x88189C90 = {}
+# built in code: gamelogic:0x881B05B4 | before: bctr | lwz r11,76(r3)
+0x881B0D98 = {}
+# built in code: gamelogic:0x8821F13C | before: bctr | lis r11,0x883D0000
+0x8821F890 = {}
+# built in code: gamelogic:0x8821F44C | before: bctr | lwz r11,44(r3)
+0x8821FB30 = {}
+# vtable-like: gamelogic:0x88089818 | before: bctr | b 0x88250EF0
+0x88248CE8 = {}
+# built in code: gamelogic:0x88185CD4, gamelogic:0x8824FE48 | before: bctr | lwz r12,0(r3)
+0x88251668 = {}
+# vtable-like: gamelogic:0x88089E64 | before: bctr | lwz r11,324(r3)
+0x88260CC8 = {}
+# built in code: gamelogic:0x8828D74C | before: bctr | lbz r11,48(r3)
+0x8828E268 = {}
+# built in code: gamelogic:0x882BC680 | before: bctr | lwz r12,0(r3)
+0x882F3338 = {}
+# built in code: gamelogic:0x882BC2E8 | before: bctr | lwz r12,0(r3)
+0x882F3348 = {}
+# built in code: gamelogic:0x882BC690 | before: bctr | lwz r12,0(r3)
+0x882F3358 = {}
+# built in code: gamelogic:0x882B9828 | before: bctr | lwz r12,0(r3)
+0x882F3368 = {}
+# built in code: gamelogic:0x882B975C | before: bctr | lwz r12,0(r3)
+0x882F3378 = {}
+# built in code: gamelogic:0x880D64BC, gamelogic:0x882BC678 | before: bctr | lwz r12,0(r3)
+0x882F3388 = {}
+# built in code: gamelogic:0x882B9830 | before: bctr | lwz r12,0(r3)
+0x882F3398 = {}
+# built in code: gamelogic:0x882B9750 | before: bctr | lwz r12,0(r3)
+0x882F33A8 = {}
+# built in code: gamelogic:0x880D64D8, gamelogic:0x882BC67C | before: bctr | lwz r12,0(r3)
+0x882F33B8 = {}
+# built in code: gamelogic:0x882B9820 | before: bctr | lwz r12,0(r3)
+0x882F33C8 = {}
+# built in code: gamelogic:0x883167BC | before: bctr | lwz r11,0(r3)
+0x88319480 = {}
+# vtable-like: gamelogic:0x8808C450 | before: bctr | lwz r10,16440(r3)
+0x8836B020 = {}
+# vtable-like: gamelogic:0x8808C5A0 | before: bctr | lwz r11,56(r3)
+0x8836E548 = {}
+# vtable-like: gamelogic:0x8808CC80 | before: bctr | cmplwi cr6,r4,0
+0x883AB250 = {}
+
+# Switch Lite run 008: callback constructor sub_881332D0 builds these
+# original four-instruction virtual tail-call thunks (>8 instructions between
+# lis/addi/store). Both start after terminal bctr; adjacent 88133C50 is known.
+# 8813335C: stw r8,160(r1) -> callback slot 52; no gameplay substitution.
+0x88133C40 = {}
+# 8813334C: stw r9,144(r1) -> callback slot 60.
+0x88133C60 = {}

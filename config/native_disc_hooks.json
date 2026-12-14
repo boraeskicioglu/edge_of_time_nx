@@ -1,0 +1,382 @@
+{
+  "disc_image_sha256": "3c67bc89af6c2a9d8d3e3c8af1a6a85b3d2c36af86d4c36c5d27ef0a69418a00",
+  "hooks": [
+    {
+      "name": "D3DDevice_SetRenderTarget",
+      "address": "8222CDF8",
+      "end": "8222D188",
+      "sha256": "3d505c6edb6b34a876d463819283d63241b07a6085904c100e5181b69109d08d",
+      "instructions": [
+        "lwz r11,12792(r31)",
+        "lwz r4,12808(r31)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetDepthStencilSurface",
+      "address": "8222D188",
+      "end": "8222D460",
+      "sha256": "8f0e208f6be29d73c17957e61b507abc0d652106a50352b2cac50a708c573f1e",
+      "instructions": [
+        "stw r4,12808(r3)",
+        "stw r11,10376(r31)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetViewport",
+      "address": "8222CBC8",
+      "end": "8222CC44",
+      "sha256": "ac6c204fb7cdb8cf8b6126e19cec23ace72029d7ae617b5aa70ca42c8fc55631",
+      "instructions": [
+        "lwz r10,12(r4)",
+        "lfs f6,20(r4)",
+        "lfs f5,16(r4)",
+        "bl 0x8222a560"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetTexture",
+      "address": "82237A38",
+      "end": "82237BC4",
+      "sha256": "ea32092efd1bcf9ae84243c870708714875a8b00560d86614079c94647dec99d",
+      "instructions": [
+        "addi r11,r4,3224",
+        "mulli r11,r11,24",
+        "lbz r8,12332(r9)",
+        "lbz r9,12358(r9)",
+        "stwx r5,r29,r31"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetVertexShader",
+      "address": "82238728",
+      "end": "822388F4",
+      "sha256": "ad7ed2c2c1ed13e0b1e0fe53b8c23ec6ebf61070f8a00cf01eec3dc8aed2abe0",
+      "instructions": [
+        "lwz r31,13048(r30)",
+        "stw r29,13048(r30)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetPixelShader",
+      "address": "82238380",
+      "end": "8223853C",
+      "sha256": "78b7b329b98e9da2be581bfc1e873d3a3a5b261dba52449df0bf73ef6605a4da",
+      "instructions": [
+        "lwz r31,13044(r3)",
+        "stw r29,13044(r30)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetStreamSource",
+      "address": "8222CC48",
+      "end": "8222CD68",
+      "sha256": "f13d588c8ced1e0f17027738e186258c6ea5f0fd33364b9b11afc6fc951c1c5a",
+      "instructions": [
+        "addi r11,r29,3203",
+        "lwz r10,24(r5)",
+        "lwz r5,28(r5)",
+        "stb r9,12880(r11)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetIndices",
+      "address": "8222CD68",
+      "end": "8222CDF8",
+      "sha256": "d59fe010416ba9d4771b20df8cec616cb271a57e6ac0586288599e3648c52bc9",
+      "instructions": [
+        "lwz r30,12788(r3)",
+        "stw r29,12788(r31)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_Swap",
+      "address": "822352A0",
+      "end": "82235A50",
+      "sha256": "7878e01a90477255c3d4080b2115ec71f273c9a2c992e57b9e6aa829f1ed267a",
+      "instructions": [
+        "bl 0x82388de4",
+        "bl 0x82388df4",
+        "lwz r10,11024(r31)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetGammaRamp",
+      "address": "8222D460",
+      "end": "8222D52C",
+      "sha256": "8f6a1d3388cde35273f64351d64c01c35e277300cb7495bdd6b79bcd1c5a53fb",
+      "instructions": [
+        "bl 0x8223b280",
+        "bl 0x82247bf8"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_SetPWLGamma",
+      "address": "8222D530",
+      "end": "8222D5FC",
+      "sha256": "c1867878b0eb80481d7ec1d08cdda3a0f0a8bda35950e8528fce415c2e33238e",
+      "instructions": [
+        "bl 0x8223b318",
+        "bl 0x82247bf8"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_DrawVertices",
+      "address": "8222DFC8",
+      "end": "8222E3DC",
+      "sha256": "820a6eb61582eded0107a4da01239546032ebda428f1abb7fd7a75477b66207e",
+      "instructions": [
+        "mr r25,r4",
+        "mr r23,r5",
+        "mr r24,r6",
+        "ori r11,r11,8705"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_DrawIndexedVertices",
+      "address": "8222E3E0",
+      "end": "8222E854",
+      "sha256": "7f36afb1be1a21d229d8ab13ac0c5294de025d3ca76ec1cbb9b3c4b257c0b067",
+      "instructions": [
+        "mr r18,r4",
+        "mr r17,r5",
+        "mr r21,r6",
+        "mr r19,r7",
+        "ori r11,r11,8705"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_ClearF",
+      "address": "82229FB8",
+      "end": "8222A0F4",
+      "sha256": "aed9acff962aa3b4dcfd2b6aaee646d484607d152595587ed55f17cce39ed4e8",
+      "instructions": [
+        "lwz r7,12792(r3)",
+        "lwz r11,12808(r3)",
+        "bl 0x82229938"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_Resolve",
+      "address": "82227E30",
+      "end": "82228E88",
+      "sha256": "670e9d2f0a156059e76bb1b32b2af45edb1d5fb9269a9ffdd25821f6136c5d3d",
+      "instructions": [
+        "mr r22,r4",
+        "mr r23,r5",
+        "mr r15,r6",
+        "stw r6,10776(r31)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_BeginVertices",
+      "address": "8222D600",
+      "end": "8222DABC",
+      "sha256": "9b00c8c5999f372b95df13c01c1d44813af38eb8726de02ab16027fb067b16f7",
+      "instructions": [
+        "lbz r11,12240(r3)",
+        "lwz r11,13048(r3)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_BeginIndexedVertices",
+      "address": "8222DAC0",
+      "end": "8222DFC8",
+      "sha256": "a1414fb8985a944e86bfad834c9c3fb16f93786e5c95cbdadac8c20bc28f1740",
+      "instructions": [
+        "lbz r11,12240(r3)",
+        "lwz r11,13048(r3)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_CreateVertexShader",
+      "address": "82238638",
+      "end": "82238728",
+      "sha256": "1b724cf8a02b1f5c8dd402e981c0a4ccbbc7e0b15fe64f70f490aacd6cb09d3d",
+      "instructions": [
+        "mr r31,r3",
+        "lwz r10,0(r31)",
+        "lwz r11,4(r31)",
+        "bl 0x82238540"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_CreatePixelShader",
+      "address": "82238290",
+      "end": "82238380",
+      "sha256": "a11d969e8f51df167b92ea6c05d2e0617c65038071433e5aa8b418d6c776687c",
+      "instructions": [
+        "mr r30,r3",
+        "lwz r10,0(r30)",
+        "lwz r11,4(r30)",
+        "bl 0x82238258"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "XGRegisterVertexShader",
+      "address": "82238540",
+      "end": "82238638",
+      "sha256": "241b907d751877c6d48ce77e6dd28f09769720365cceaa6a7d64ebcdf3a9725c",
+      "instructions": [
+        "li r5,872",
+        "stw r30,32(r31)",
+        "li r11,6",
+        "li r10,1"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "XGRegisterPixelShader",
+      "address": "82238258",
+      "end": "82238290",
+      "sha256": "712a52f481eccacaf42323d1958fe943d84f9ec5a70f312ca55b03f37a52d35b",
+      "instructions": [
+        "li r10,7",
+        "li r9,1",
+        "stw r4,24(r3)"
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    },
+    {
+      "name": "D3D_UnlockResource",
+      "address": "8222EE68",
+      "end": "8222EFC0",
+      "sha256": "d65747e7cdef90d5e02f2ec76873a56b3a67af90cc70e3f269d705a90b13c442",
+      "instructions": [
+        "lwz r7,0(r3)",
+        "bl 0x8223b9b8",
+        "add r9,r11,r10",
+        "sync "
+      ],
+      "identification": "static PPC argument/device-field/import review",
+      "runtime_verified": false
+    }
+  ],
+  "original_helpers": [
+    {
+      "name": "shader/decl dirty flush",
+      "address": "8223A600",
+      "end": "8223AF80",
+      "sha256": "6f1c38691256fb5993390977c1cd94c02a3b05070ef67ef92ade3c38fc735ba5",
+      "instructions": [
+        "mr r17,r4",
+        "lwz r30,13048(r31)",
+        "lwz r29,13044(r31)"
+      ],
+      "runtime_verified": false,
+      "original_symbol": "__imp__sub_8223A738"
+    },
+    {
+      "name": "device dirty cache flush",
+      "address": "82232040",
+      "end": "822320F0",
+      "sha256": "62c2f9fa8c567974844ac1394a682cb1f5e2fd5a37d5afa81ec2645df5b06a2f",
+      "instructions": [
+        "lbz r11,11072(r31)",
+        "stwu r10,4(r3)",
+        "stb r10,11072(r31)"
+      ],
+      "runtime_verified": false,
+      "original_symbol": "__imp__sub_82232178"
+    }
+  ],
+  "headless_only_hooks": [
+    {
+      "name": "eot_D3D_CDevice_BlockOnFence",
+      "address": "82231310",
+      "end": "82231404",
+      "sha256": "bd7ec0615cba0f8980f69a9f5df960299a96a0faf6f01d4a991e0ee54e703305",
+      "instructions": [
+        "lwz r11,11024(r3)",
+        "lwz r10,11036(r3)",
+        "mr r30,r4"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "name": "eot_D3D_CDevice_BlockOnSecondaryPosition",
+      "address": "8222FF40",
+      "end": "8222FFF4",
+      "sha256": "7092035c1322f86f0dd5f2eaf537cd701d8e5393244d3240c2fe9f7be79fc16d",
+      "instructions": [
+        "lwz r9,11024(r3)",
+        "lwz r11,4(r9)",
+        "mr r29,r4"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "name": "eot_D3D_CDevice_WaitPrimaryRingSpace",
+      "address": "822305A8",
+      "end": "82230670",
+      "sha256": "a51b195ec1914103394dae739828bd762e946553f2058de5fa9a254b19de64dc",
+      "instructions": [
+        "lwz r11,15288(r3)",
+        "lwz r10,11024(r3)",
+        "lwz r11,60(r10)"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_BlockUntilIdle",
+      "address": "82231720",
+      "end": "8223179C",
+      "sha256": "55a25f6b1892b49772040b0d01d098cbe4b36070bd9ead396cf34f036c09c9e1",
+      "instructions": [
+        "lwz r4,11036(r31)",
+        "bl 0x82231310"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "name": "D3DDevice_IsFencePending",
+      "address": "822317A0",
+      "end": "82231830",
+      "sha256": "9419702eae3062a34fc5d3f438cb759b419fdbb1a8ca51685d8f068466b5c046",
+      "instructions": [
+        "bl 0x82388ae4",
+        "lwz r31,0(r11)"
+      ],
+      "runtime_verified": false
+    }
+  ]
+}

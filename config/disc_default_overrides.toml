@@ -1,0 +1,58 @@
+# Original disc Default.xex SHA256 dd95da823f100c083629d410f276b2799d8847acb0137c7baaff1d8b176bc3c9.
+# No title-update native renderer hook addresses.
+[functions]
+# PC reference boot 2026-10-08: SetInterruptCallback(82231688,E4E5DD80),
+# then FunctionDispatcher fatal at this indirect entry (logs/eot_boot_001.log).
+0x822BC1C0 = {}
+# Second PC boot: indirect audio-thread call failed at 822BE280.
+0x822BE280 = {}
+# Vtable entries: .rdata neighbours are registered functions. See out/reports/game-pointers-full.txt.
+0x8219C108 = {}
+0x822B45D0 = {}
+0x822B6C60 = {}
+0x822BC178 = {}
+0x822BD580 = {}
+0x822BDD90 = {}
+0x822C0BC8 = {}
+0x822C21D0 = {}
+0x822C2D90 = {}
+0x822E63C8 = {}
+0x822E63D0 = {}
+0x822E7C40 = {}
+# Address-built callbacks in unclaimed gaps, after terminal branches. See out/reports/game-pointers-full.txt.
+0x820CB278 = {}
+0x820D8410 = {}
+0x8229D618 = {}
+0x8229D628 = {}
+0x8233A450 = {}
+0x8238A568 = {}
+# Audio vtable this-adjustor thunks: addi r3,r3,-N then tail branch. See out/reports/game-pointers-full.txt.
+0x822B6C38 = {}
+0x822B6C40 = {}
+0x822B6C50 = {}
+0x822B6C58 = {}
+0x822B6CB8 = {}
+0x822BC180 = {}
+0x822BC188 = {}
+0x822BC190 = {}
+0x822BC1A0 = {}
+0x822BC1A8 = {}
+0x822BC1B0 = {}
+0x822BC1B8 = {}
+0x822BD558 = {}
+0x822BD568 = {}
+0x822BD570 = {}
+0x822BD578 = {}
+0x822BDD88 = {}
+
+# Switch Lite native 006: GameLogic sub_88216C40 calls interface slot +140.
+# sub_820B1AE0 stores this leaf at object+144; GameLogic uses the table at object+4.
+# Original 29 instructions [820AF7B8,820AF82C): finite [0,1] float update + generation counter.
+# See docs/native-interface-fix.md and archived switch-lite-006/interface-audit-before.json.
+0x820AF7B8 = {}
+
+# Switch Lite native 013: GameLogic 88168CF0 calls table +84 (object +88).
+# Constructor 820D8440 installs original transform-copy 820D79E8 and query 820D83B0.
+# Both are independent entries after terminal tail branches; restore original code.
+0x820D79E8 = {}
+0x820D83B0 = {}

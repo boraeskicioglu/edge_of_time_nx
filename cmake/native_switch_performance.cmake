@@ -1,0 +1,21 @@
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${EOT_ROOT}/tools/prepare_native_performance.py")
+execute_process(COMMAND "${EOT_NATIVE_PYTHON}" "${EOT_ROOT}/tools/prepare_native_performance.py"
+    --root "${EOT_ROOT}" --output "${CMAKE_CURRENT_BINARY_DIR}/native-switch" --sdk "${EOT_SWITCH_SDK}"
+    RESULT_VARIABLE _performance_result OUTPUT_VARIABLE _performance_output ERROR_VARIABLE _performance_error)
+if(NOT _performance_result EQUAL 0)
+    message(FATAL_ERROR "Performance adapter failed: ${_performance_output}${_performance_error}")
+endif()
+message(STATUS "${_performance_output}")
+foreach(_unit resolve.cpp gpu_timing.cpp)
+    list(REMOVE_ITEM _eot_native_sources "${_eot_native_src}/gpu/${_unit}")
+    list(APPEND _eot_native_sources "${CMAKE_CURRENT_BINARY_DIR}/native-switch/${_unit}")
+endforeach()
+get_target_property(_dispatch_sources rexruntime SOURCES)
+list(FIND _dispatch_sources "function_dispatcher.cpp" _dispatch_index)
+if(_dispatch_index LESS 0)
+    message(FATAL_ERROR "Review the SDK runtime source list before replacing dispatch diagnostics")
+endif()
+list(REMOVE_ITEM _dispatch_sources "function_dispatcher.cpp")
+set_property(TARGET rexruntime PROPERTY SOURCES "${_dispatch_sources}")
+target_sources(rexruntime PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/native-switch/function_dispatcher.cpp")

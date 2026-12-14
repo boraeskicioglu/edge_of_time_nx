@@ -1,0 +1,19 @@
+# Planned game defaults. The current platform probe does not consume this file.
+# Names are taken from the upstream renderer's registered cvars.
+eot_fps_limit = 30
+eot_resolution = "native"
+eot_render_scale = 1.0
+eot_aspect_ratio = "16:9"
+eot_vsync = true
+eot_msaa = 0
+eot_host_aa = "off"
+eot_motion_vectors = false
+eot_anisotropy = 2
+eot_update_lod = true
+eot_diag = 1
+# Keep console post-processing until a visual reference has been recorded.
+eot_bloom = true
+eot_depth_of_field = true
+eot_scene_copy_refresh = true
+eot_motion_blur = true
+eot_color_grading = true
